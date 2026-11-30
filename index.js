@@ -7,10 +7,11 @@ const session    = require("express-session");
 const bodyParser = require("body-parser");
 
 /**
- * Application entry point for the PC Components Shop API.
+ * Application entry point for the PC Components Shop web application.
  *
- * Creates the Express application, registers application routes, serves
- * ejs templates, and starts the HTTP server on port 3000.
+ * Creates the Express application, configures middleware and sessions, sets
+ * EJS as the view engine, registers application routes via `routing.js`, and
+ * starts the HTTP server on `PORT` (default 3000).
  *
  * @module index
  */

@@ -17,6 +17,15 @@ module.exports = (objects) => {
             }
 
             await objects.OrderModel.findByIdAndUpdate(orderId, { status });
+            if(status === objects.statuses.ORDER.CANCELLED) {
+                objects.OrderModel.findById(orderId).then(order => {
+                    if(order) {
+                        order.items.forEach(item => {
+                            objects.ProductModel.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } }).exec();
+                        });
+                    }
+                });
+            }
             res.redirect('/admin');
         } catch (error) {
             next(error);

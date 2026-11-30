@@ -101,6 +101,7 @@ module.exports = {
                 PORT: process.env.PORT || '3000',
                 MONGO_PORT: mongoPort,
                 MONGODB_URI: process.env.MONGODB_URI || `mongodb://localhost:${mongoPort}/uvmxfz`,
+                ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'admin123',
             },
             env_production: {
                 NODE_ENV: 'production',

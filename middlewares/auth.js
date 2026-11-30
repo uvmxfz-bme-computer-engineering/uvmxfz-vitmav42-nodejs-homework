@@ -7,16 +7,9 @@
 module.exports = (objects) => {
     return async (req, res, next) => {
         try {
-            /*
-            if (!req.session || !req.session.user) {
-                return res.status(401).send('Unauthorized: No session or user found');
+            if (req.session.loggedIn === undefined || req.session.loggedIn !== true) {
+                return res.redirect("/login");
             }
-
-            const user = req.session.user;
-            if (!user || !user.isAdmin) {
-                return res.status(403).send('Forbidden: You do not have permission to access this resource');
-            }
-            */
             next();
         } catch (error) {
             next(error);

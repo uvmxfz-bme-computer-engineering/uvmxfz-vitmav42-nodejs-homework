@@ -1,5 +1,6 @@
 /**
- * Route registration for product, category, and order resources.
+ * Route registration for product, category, order, and cart resources plus
+ * the page, authentication, and order-tracking routes.
  *
  * @module routing
  */
@@ -16,6 +17,8 @@ const handle_error = require(path.join(mwPath, 'handlers', 'error'));
 const handle_notFound = require(path.join(mwPath, 'handlers', 'notFound'));
 // Auth Middlewares
 const auth_authorize = require(path.join(mwPath, 'auth'));
+const auth_login = require(path.join(mwPath, 'login'));
+const auth_logout = require(path.join(mwPath, 'logout'));
 // Product Middlewares
 const product_createOne       = require(path.join(mwPath, 'product', 'createOne'));
 const product_deleteOne       = require(path.join(mwPath, 'product', 'deleteOne'));
@@ -64,6 +67,7 @@ const subscribeToRoutes = (app) => {
     // Middleware to make statuses available in all views
     app.use((req, res, next) => {
         res.locals.statuses = objects.statuses;
+        res.locals.loggedIn = req.session.loggedIn === true;
         next();
     });
     //
@@ -82,6 +86,15 @@ const subscribeToRoutes = (app) => {
     // Route to render the check orders page where customers can input their email to view their orders
     app.get("/check-orders", render(objects, "checkOrders"));
     //
+
+    // Route to render the login page for admin authentication
+    app.get("/login", render(objects, "login"));
+
+    // Route to handle admin login, setting session variable upon successful authentication
+    app.post("/login", auth_login(objects));
+
+    // Route to handle admin logout, clearing the session variable and redirecting to login page
+    app.get("/logout", auth_logout(objects));
 
     // Admin route to display all products, categories, and orders for management
     app.get(

@@ -10,7 +10,7 @@
     "start:db": "mongod --dbpath ./DB --port 27017 --logpath ./DB/mongod.log --logappend",
     "start:app": "node --watch index.js",
     "stop": "mongod --shutdown",
-    "test": "mocha --recursive",
+    "test": "jest --coverage --verbose",
     "docs": "jsdoc -c jsdoc.conf.json",
     "clean:docs": "rm -rf docs",
     "build:docs": "npm run clean:docs && npm run docs"
@@ -34,7 +34,10 @@
     "serve-favicon": "^2.5.1"
   },
   "devDependencies": {
-    "jsdoc": "^4.0.5",
-    "mocha": "^12.0.3"
+    "jest": "^30.5.2",
+    "jsdoc": "^4.0.5"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }

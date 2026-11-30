@@ -19,7 +19,12 @@
           </div>
           <% } else { %>
           <% cartItems.forEach((item, index) => { %>
-          <div class="d-flex justify-content-between align-items-center<%= index < cartItems.length - 1 ? ' border-bottom pb-3 mb-3' : '' %>">
+          <div
+            class="d-flex justify-content-between align-items-center<%= index < cartItems.length - 1 ? ' border-bottom pb-3 mb-3' : '' %>"
+            data-cart-row
+            data-unit-price="<%= item.product.price %>"
+            data-stock="<%= item.product.stock %>"
+          >
             <div>
               <h2 class="h5 mb-1"><%= item.product.name %></h2>
               <small class="text-muted">
@@ -39,7 +44,6 @@
                   max="<%= item.product.stock %>"
                   style="width: 80px"
                 />
-                <button class="btn btn-sm btn-outline-secondary" type="submit">Update</button>
               </form>
               <strong class="cart-line-total">$<%= item.lineTotal.toFixed(2) %></strong>
               <form method="post" action="/cart/delete/<%= item.product._id %>">
@@ -58,7 +62,7 @@
           <h2 class="h5">Order summary</h2>
           <div class="d-flex justify-content-between">
             <span>Subtotal</span>
-			      <strong>$<%= cartSubtotal.toFixed(2) %></strong>
+			      <strong class="cart-subtotal">$<%= cartSubtotal.toFixed(2) %></strong>
           </div>
           <div class="d-flex justify-content-between border-bottom pb-3 mb-3">
             <span>Shipping</span>
@@ -73,14 +77,13 @@
               type="email"
               placeholder="you@example.com"
               autocomplete="email"
-              value="you@example.com"
               required
             />
             <div class="form-text">Required for your order confirmation.</div>
           </div>
           <div class="d-flex justify-content-between fs-5">
             <strong>Total</strong>
-			      <strong>$<%= cartSubtotal.toFixed(2) %></strong>
+			      <strong class="cart-total">$<%= cartSubtotal.toFixed(2) %></strong>
           </div>
           <button class="btn btn-dark w-100 mt-4" type="submit" <%= cartItems.length === 0 ? 'disabled' : '' %>>
             Submit order
@@ -91,6 +94,42 @@
   </div>
 </main>
 <script>
+  const formatCurrency = (value) => `$${value.toFixed(2)}`;
+
+  const readQuantity = (input, max) => {
+    const quantity = parseInt(input.value, 10);
+    if (Number.isNaN(quantity)) {
+      return 1;
+    }
+    return Math.min(Math.max(quantity, 1), Math.max(max, 1));
+  };
+
+  const updateTotals = () => {
+    let subtotal = 0;
+    document.querySelectorAll("[data-cart-row]").forEach((row) => {
+      const input = row.querySelector('input[name="quantity"]');
+      const lineTotal = readQuantity(input, Number(row.dataset.stock)) * Number(row.dataset.unitPrice);
+      row.querySelector(".cart-line-total").textContent = formatCurrency(lineTotal);
+      subtotal += lineTotal;
+    });
+    document.querySelector(".cart-subtotal").textContent = formatCurrency(subtotal);
+    document.querySelector(".cart-total").textContent = formatCurrency(subtotal);
+  };
+
+  document.querySelectorAll("[data-cart-row]").forEach((row) => {
+    const input = row.querySelector('input[name="quantity"]');
+    input.addEventListener("input", updateTotals);
+    input.addEventListener("change", () => {
+      input.value = readQuantity(input, Number(row.dataset.stock));
+      updateTotals();
+      if (input.form.requestSubmit) {
+        input.form.requestSubmit();
+      } else {
+        input.form.submit();
+      }
+    });
+  });
+
   document
     .getElementById("checkout-form")
     .addEventListener("submit", (event) => {

@@ -9,8 +9,7 @@ module.exports = (objects) => {
     try {
       const productId = req.params.id;
       await objects.ProductModel.findByIdAndUpdate(productId, { status: "retired" });
-      res.redirect("/admin");
-      next();
+      return res.redirect("/admin");
     } catch (error) {
       next(error);
     }
