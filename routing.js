@@ -141,7 +141,7 @@ const subscribeToRoutes = (app) => {
     app.use(handle_notFound);
     app.use(handle_error);
     //
-}
+};
 
 /**
  * Registers product CRUD routes on the Express application.
@@ -162,7 +162,7 @@ const subscribeProductMiddlewares = (objects, app) => {
     
     app.get('/product/read/all', product_readAll(objects));
     app.get('/product/read/:id', validateObjectId, product_readOne(objects));
-}
+};
 
 /**
  * Registers category CRUD routes on the Express application.
@@ -182,7 +182,7 @@ const subscribeCategoryMiddlewares = (objects, app) => {
     
     app.get('/category/read/all', category_readAll(objects));
     app.get('/category/read/:id', validateObjectId, category_readOne(objects));
-}
+};
 
 /**
  * Registers order CRUD routes on the Express application.
@@ -201,7 +201,7 @@ const subscribeOrderMiddlewares = (objects, app) => {
 
     app.get('/order/read/all', order_readAll(objects));
     app.get('/order/read/:id', validateObjectId, order_readOne(objects));
-}
+};
 
 /**
  * Registers cart routes on the Express application.
@@ -219,6 +219,6 @@ const subscribeCartMiddlewares = (objects, app) => {
     app.post('/cart/update/:id', validateObjectId, cart_setQuantity(objects));
     app.post('/cart/delete/:id', validateObjectId, cart_deleteOne(objects));
     app.post('/cart/clear', cart_clear(objects));
-}
+};
 
 module.exports = subscribeToRoutes;
