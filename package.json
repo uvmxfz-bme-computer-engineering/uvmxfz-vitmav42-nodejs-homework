@@ -7,13 +7,14 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start:db": "mongod --dbpath ./DB --port 27017 --logpath ./DB/mongod.log --logappend",
-    "start:app": "node --watch index.js",
-    "stop": "mongod --shutdown",
-    "test": "mocha --recursive",
-    "docs": "jsdoc -c jsdoc.conf.json",
-    "clean:docs": "rm -rf docs",
-    "build:docs": "npm run clean:docs && npm run docs"
+    "pick": "node scripts/pick.js",
+    "start:justDb": "node -e \"fs.mkdirSync('db',{recursive:true})\" && mongod --dbpath ./db --port 27017 --logpath ./db/mongod.log --logappend",
+    "start:justApp": "node --watch index.js",
+    "daemon:start": "pm2 startOrReload ecosystem.config.cjs --update-env",
+    "daemon:stop": "pm2 delete ecosystem.config.cjs || exit 0",
+    "daemon:restart": "pm2 restart ecosystem.config.cjs",
+    "test": "jest --coverage --verbose",
+    "docs": "node -e \"fs.rmSync('docs',{recursive:true,force:true})\" && jsdoc -c jsdoc.conf.json"
   },
   "engines": {
     "node": ">=20"
@@ -22,19 +23,22 @@
     "body-parser": "^2.4.0",
     "ejs": "^7.0.2",
     "email-validator": "^2.0.4",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "i18next": "^26.7.1",
-    "i18next-fs-backend": "^2.6.10",
-    "i18next-http-middleware": "^3.10.0",
-    "mongoose": "^9.11.4",
+    "i18next": "^27.2.11",
+    "i18next-fs-backend": "^2.7.3",
+    "i18next-http-middleware": "^3.11.2",
+    "mongoose": "^9.13.2",
     "morgan": "^1.12.1",
     "multer": "^2.5.0",
-    "pm2": "^7.1.2",
+    "pm2": "^7.1.4",
     "serve-favicon": "^2.5.1"
   },
   "devDependencies": {
-    "jsdoc": "^4.0.5",
-    "mocha": "^12.0.3"
+    "jest": "^30.5.2",
+    "jsdoc": "^4.0.5"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }

@@ -7,17 +7,25 @@
 module.exports = (objects) => {
   return async (req, res, next) => {
     try {
+      const categorySlug = typeof req.query.category === "string" ? req.query.category.trim() : "";
+      const category = categorySlug
+        ? await objects.CategoryModel.findOne({ slug: categorySlug.toLowerCase() })
+            .collation({ locale: "en", strength: 2 })
+            .lean()
+        : null;
+
       let products = await objects.ProductModel.find({ stock: { $gt: 0 }, status: objects.statuses.PRODUCT.ACTIVE })
         .populate("_category")
         .lean();
-      if (req.query.category) {
+      if (category) {
         products = products.filter(
-          (product) =>
-            product._category &&
-            product._category.slug.toLowerCase() === req.query.category.toLowerCase()
+          (product) => product._category && String(product._category._id) === String(category._id)
         );
+      } else if (categorySlug) {
+        products = [];
       }
       res.locals.products = products;
+      res.locals.selectedCategory = category;
       next();
     } catch (error) {
       next(error);

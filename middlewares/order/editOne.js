@@ -16,7 +16,24 @@ module.exports = (objects) => {
                 throw error;
             }
 
-            await objects.OrderModel.findByIdAndUpdate(orderId, { status });
+            const order = await objects.OrderModel.findById(orderId);
+            if (!order) {
+                const error = new Error('Order not found');
+                error.status = 404;
+                throw error;
+            }
+
+            const wasCancelled = order.status === objects.statuses.ORDER.CANCELLED;
+
+            order.status = status;
+            await order.save();
+
+            if (!wasCancelled && status === objects.statuses.ORDER.CANCELLED) {
+                await Promise.all(order.items.map((item) =>
+                    objects.ProductModel.findByIdAndUpdate(item._product, { $inc: { stock: item.quantity } })
+                ));
+            }
+
             res.redirect('/admin');
         } catch (error) {
             next(error);

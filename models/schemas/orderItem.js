@@ -5,7 +5,7 @@ const Schema = require('mongoose').Schema;
  * it have no own id.
  *
  * @typedef {Object} OrderItem
- * @property {import('mongoose').Types.ObjectId} _product Referenced Product document at time of ordering.
+ * @property {mongoose.Types.ObjectId} _product Referenced Product document at time of ordering.
  * @property {number} quantity  Units ordered, >= 1.
  * @property {number} unitPrice Price per unit at time of ordering.
  */

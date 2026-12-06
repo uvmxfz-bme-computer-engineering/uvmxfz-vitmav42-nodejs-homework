@@ -44,6 +44,7 @@ Token-efficient output:
 
 ## Run
 
+- Pick a script interactively with `pnpm pick`; bare `pnpm run` only lists scripts (non-TTY runs of `pick` print the list instead of prompting).
 - Start the whole local stack with PM2: `npm run daemon:start` (runs `mongod` on port 27017 plus the app); `npm run daemon:stop` tears it down.
 - Start only the local MongoDB server in the foreground: `npm run start:db` (data in `db/`, gitignored).
 - Start the dev server: `npm run start:app` (`node --watch index.js`). Server listens on http://localhost:3000.
