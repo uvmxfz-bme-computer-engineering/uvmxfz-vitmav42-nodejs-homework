@@ -10,7 +10,12 @@ module.exports = (objects) => {
       const expectedPassword = process.env.ADMIN_PASSWORD || "admin123";
       if (typeof req.body.password === "string" && req.body.password === expectedPassword) {
         req.session.loggedIn = true;
-        return req.session.save((err) => res.redirect("/admin"));
+return req.session.save((err) => {
+        if (err) {
+          return next(err);
+        }
+        res.redirect("/admin");
+      });
       }
 
       res.locals.error = "Wrong password. Please try again.";
