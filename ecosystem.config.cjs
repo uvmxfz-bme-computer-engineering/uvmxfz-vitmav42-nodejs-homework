@@ -100,6 +100,8 @@ module.exports = {
                 NODE_ENV: 'development',
                 PORT: process.env.PORT || '3000',
                 MONGO_PORT: mongoPort,
+                MONGO_DB_PATH: mongoDbPath,
+                MONGO_LOG_PATH: mongoLogPath,
                 MONGODB_URI: process.env.MONGODB_URI || `mongodb://localhost:${mongoPort}/uvmxfz`,
             },
             env_production: {

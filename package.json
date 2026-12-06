@@ -7,13 +7,14 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start:db": "mongod --dbpath ./DB --port 27017 --logpath ./DB/mongod.log --logappend",
-    "start:app": "node --watch index.js",
-    "stop": "mongod --shutdown",
+    "pick": "node scripts/pick.js",
+    "start:justDb": "node -e \"fs.mkdirSync('db',{recursive:true})\" && mongod --dbpath ./db --port 27017 --logpath ./db/mongod.log --logappend",
+    "start:justApp": "node --watch index.js",
+    "daemon:start": "pm2 startOrReload ecosystem.config.cjs --update-env",
+    "daemon:stop": "pm2 delete ecosystem.config.cjs || exit 0",
+    "daemon:restart": "pm2 restart ecosystem.config.cjs",
     "test": "jest --coverage --verbose",
-    "docs": "jsdoc -c jsdoc.conf.json",
-    "clean:docs": "rm -rf docs",
-    "build:docs": "npm run clean:docs && npm run docs"
+    "docs": "node -e \"fs.rmSync('docs',{recursive:true,force:true})\" && jsdoc -c jsdoc.conf.json"
   },
   "engines": {
     "node": ">=20"

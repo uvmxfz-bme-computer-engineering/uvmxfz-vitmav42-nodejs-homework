@@ -10,7 +10,7 @@
 /**
  * Adds audit fields to the given schema.
  *
- * @param {import('mongoose').Schema} schema Schema to extend.
+ * @param {mongoose.Schema} schema Schema to extend.
  * @returns {void}
  */
 module.exports = (schema) => {

@@ -7,7 +7,7 @@ const Schema = require('mongoose').Schema;
  * @property {string}   name        Display name, unique.
  * @property {string}   slug        URL-safe identifier, unique.
  * @property {string}   description Short description.
- * @property {Array<import('mongoose').Types.ObjectId>} _products Referenced Product documents.
+ * @property {mongoose.Types.ObjectId[]} _products Referenced Product documents.
  * @property {Date}     createdAt   Set by the timestamps option.
  * @property {Date}     updatedAt   Set by the timestamps option.
  */

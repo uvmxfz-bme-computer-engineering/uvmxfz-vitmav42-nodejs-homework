@@ -2,7 +2,7 @@ const Schema = require('mongoose').Schema;
 const orderItemSchema = require('./orderItem');
 /**
  * @typedef {Object} Order
- * @property {import('mongoose').Types.ObjectId} _id           Document id assigned by MongoDB.
+ * @property {mongoose.Types.ObjectId} _id           Document id assigned by MongoDB.
  * @property {string}           customerEmail   Contact and account e-mail, validated and lowercased.
  * @property {OrderItem[]}      items           Ordered line items.
  * @property {string}           status          One of ORDER_STATUSES; defaults to "pending".

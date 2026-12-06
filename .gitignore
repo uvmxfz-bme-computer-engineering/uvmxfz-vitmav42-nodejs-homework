@@ -148,3 +148,7 @@ vite.config.ts.timestamp-*
 
 # User-uploaded product images
 /uploads/
+
+# Generated JSDoc output
+/docs/
+scripts/pick.js

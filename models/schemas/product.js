@@ -7,7 +7,7 @@ const PRODUCT_STATUSES = Object.values(statuses.PRODUCT);
  * Product document schema.
  *
  * @typedef {Object} Product
- * @property {import('mongoose').Types.ObjectId}      _id         Document id assigned by MongoDB.
+ * @property {mongoose.Types.ObjectId}      _id         Document id assigned by MongoDB.
  * @property {string}      ean         EAN barcode number (8 or 12-14 digits), unique.
  * @property {string}      name        Display name.
  * @property {string}      description Short marketing/technical description.
@@ -15,7 +15,7 @@ const PRODUCT_STATUSES = Object.values(statuses.PRODUCT);
  * @property {number}      stock       Units available.
  * @property {string}      imageUrl    Path or URL of the product image.
  * @property {string}      status      One of PRODUCT_STATUSES; defaults to "draft".
- * @property {import('mongoose').Types.ObjectId|null} _category Referenced Category document; null when uncategorised.
+ * @property {mongoose.Types.ObjectId|null} _category Referenced Category document; null when uncategorised.
  * @property {Date}        createdAt   Set by the timestamps option.
  * @property {Date}        updatedAt   Set by the timestamps option.
  */
