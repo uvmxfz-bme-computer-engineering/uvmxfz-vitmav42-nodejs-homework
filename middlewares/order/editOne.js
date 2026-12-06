@@ -16,16 +16,15 @@ module.exports = (objects) => {
                 throw error;
             }
 
-            const previousOrder = await objects.OrderModel.findByIdAndUpdate(orderId, { status });
-
-            const isCancellation =
-                status === objects.statuses.ORDER.CANCELLED &&
-                previousOrder &&
-                previousOrder.status !== objects.statuses.ORDER.CANCELLED;
-            if (isCancellation) {
-                await Promise.all(previousOrder.items.map(item =>
-                    objects.ProductModel.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } }).exec()
-                ));
+            await objects.OrderModel.findByIdAndUpdate(orderId, { status });
+            if(status === objects.statuses.ORDER.CANCELLED) {
+                objects.OrderModel.findById(orderId).then(order => {
+                    if(order) {
+                        order.items.forEach(item => {
+                            objects.ProductModel.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } }).exec();
+                        });
+                    }
+                });
             }
             res.redirect('/admin');
         } catch (error) {
