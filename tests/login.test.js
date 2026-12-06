@@ -54,7 +54,7 @@ describe("login middleware", () => {
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.render).toHaveBeenCalledWith("login", res.locals);
-    expect(res.locals.error).toBe("Wrong password. Please try again.");
+    expect(res.locals.error).toBe("Wrong password.");
     expect(req.session.loggedIn).toBeUndefined();
     expect(next).not.toHaveBeenCalled();
   });
@@ -67,6 +67,20 @@ describe("login middleware", () => {
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(req.session.loggedIn).toBeUndefined();
+  });
+
+  it("passes session save errors to next", async () => {
+    const error = new Error("save failed");
+    const session = { loggedIn: undefined, save: jest.fn((cb) => cb(error)) };
+    const req = { body: { password: "admin123" }, session };
+    const res = createRes();
+    const next = jest.fn();
+
+    await login({})(req, res, next);
+
+    expect(req.session.loggedIn).toBe(true);
+    expect(next).toHaveBeenCalledWith(error);
+    expect(res.redirect).not.toHaveBeenCalled();
   });
 
   it("passes request errors to next", async () => {
