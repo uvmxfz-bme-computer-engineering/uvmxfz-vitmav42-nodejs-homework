@@ -21,7 +21,7 @@ module.exports = (objects) => {
                 objects.OrderModel.findById(orderId).then(order => {
                     if(order) {
                         order.items.forEach(item => {
-                            objects.ProductModel.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } }).exec();
+                        objects.ProductModel.findByIdAndUpdate(item._product, { $inc: { stock: item.quantity } }).exec();
                         });
                     }
                 });
