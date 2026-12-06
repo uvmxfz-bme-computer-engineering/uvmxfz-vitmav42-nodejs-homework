@@ -9,7 +9,9 @@ module.exports = (objects) => {
     try {
       const categorySlug = typeof req.query.category === "string" ? req.query.category.trim() : "";
       const category = categorySlug
-        ? await objects.CategoryModel.findOne({ slug: categorySlug.toLowerCase() }).lean()
+        ? await objects.CategoryModel.findOne({ slug: categorySlug.toLowerCase() })
+            .collation({ locale: "en", strength: 2 })
+            .lean()
         : null;
 
       let products = await objects.ProductModel.find({ stock: { $gt: 0 }, status: objects.statuses.PRODUCT.ACTIVE })

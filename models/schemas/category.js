@@ -13,7 +13,7 @@ const Schema = require('mongoose').Schema;
  */
 const categorySchema = new Schema({
     name: { type: String, required: true, unique: true },
-    slug: { type: String, required: true, unique: true },
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     description: { type: String, default: '' },
     _products: [{ type: Schema.Types.ObjectId, ref: 'Product' }],
 }, { timestamps: true });
